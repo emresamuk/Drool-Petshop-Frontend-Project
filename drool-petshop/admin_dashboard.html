@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Admin Panel | Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        .admin-sidebar {
+            background-color: #343a40; 
+            color: white;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .admin-sidebar a {
+            color: #ccc;
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            margin-bottom: 5px;
+        }
+        .admin-sidebar a:hover, .admin-sidebar a.active {
+            color: white;
+            background-color: #495057;
+            border-left-color: #f7b447; 
+        }
+        .admin-content {
+            padding: 20px;
+        }
+        .card-icon {
+            font-size: 3rem;
+            color: #f7b447;
+        }
+    </style>
+</head>
+<body>
+
+<div class="d-flex" id="wrapper">
+    <div class="admin-sidebar" id="sidebar-wrapper">
+        <div class="sidebar-heading text-center mb-4" style="color:#f7b447;">Drool Admin</div>
+        <div class="list-group list-group-flush">
+            <a href="admin_dashboard.html" class="list-group-item-action active">Dashboard</a>
+            <a href="admin.html" class="list-group-item-action">Ürünler</a>
+            <a href="admin_announcements.html" class="list-group-item-action active">Duyurular</a>
+            <a href="admin_contact.html" class="list-group-item-action">İletişim Mesajları</a>
+            <a href="index.html" class="list-group-item-action">Çıkış</a>
+        </div>
+    </div>
+    <div id="page-content-wrapper" class="flex-grow-1">
+        <div class="container-fluid admin-content">
+            <h1>Yönetim Paneli Genel Bakış</h1>
+            <hr>
+
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-left-warning shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-uppercase mb-1">Toplam Ürün</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">12</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-boxes card-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-left-success shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-uppercase mb-1">Yeni Mesajlar</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">3</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-comments card-icon" style="color:#28a745;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-left-danger shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-uppercase mb-1">Stok Uyarısı</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">2 Ürün</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-exclamation-triangle card-icon" style="color:#dc3545;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-lg-12">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-warning">Son Aktiviteler</h6>
+                        </div>
+                        <div class="card-body">
+                            <p>2025-10-07: 'Premium Dog Food' ürünü güncellendi.</p>
+                            <p>2025-10-06: Yeni bir iletişim mesajı alındı.</p>
+                            <p>2025-10-05: Hakkımızda metni düzenlendi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+
+<script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+<script type="text/javascript" src="js/bootstrap.js"></script>
+<script>
+    $("#menu-toggle").click(function(e) {
+        e.preventDefault();
+        $("#wrapper").toggleClass("toggled");
+    });
+</script>
+</body>
+</html>

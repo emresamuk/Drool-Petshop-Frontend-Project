@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="keywords" content="" />
+    <meta name="description" content="Drool - Giriş Yap & Kayıt Ol" />
+    <meta name="author" content="" />
+
+    <title>Drool | Giriş & Kayıt</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans|Poppins:400,700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        .hero_area {
+            position: relative;
+            background-color: #f8f9fa;
+        }
+        
+        .custom_menu-btn button span {
+            background-color: white;
+        }
+
+        /* Form Alanı için Stil */
+        .login_section .form-container {
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .login_section .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login_section .form-control {
+            height: 50px;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* JavaScript ile eklenecek hata mesajları için yer tutucu */
+        .js-flash-message {
+            display: none; /* Varsayılan olarak gizli */
+            padding: 10px 15px;
+            border-radius: 5px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 15px;
+        }
+
+        /* Ana Kayıt/Giriş Butonu Stili */
+        .btn-drool {
+            display: inline-block;
+            padding: 12px 45px;
+            background-color: #e7d619; /* Sitenizin ana rengi */
+            color: #ffffff;
+            border-radius: 5px;
+            border: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-drool:hover {
+            background-color: #333;
+            color: #ffffff;
+        }
+
+        .nav-tabs {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+        .nav-tabs .nav-item {
+            margin-bottom: -1px;
+        }
+        .nav-tabs .nav-link {
+            border: 1px solid transparent;
+            border-top-left-radius: .25rem;
+            border-top-right-radius: .25rem;
+            color: #555;
+            font-weight: 600;
+        }
+        .nav-tabs .nav-link.active,
+        .nav-tabs .nav-item.show .nav-link {
+            color: #000;
+            background-color: #fff;
+            border-color: #ddd #ddd #fff;
+            border-bottom: 3px solid #e7d619;
+        }
+    </style>
+    </head>
+
+<body class="sub_page">
+    <div class="hero_area">
+        <div id="header-placeholder"></div>
+        
+        <section class="about_hero_section">
+            <div class="container">
+                <div class="heading_container text-center">
+                    <img src="images/heading-img.png" alt="Heading separator image">
+                    <h2>
+                        Hesabınıza Giriş Yapın veya Kayıt Olun
+                    </h2>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="login_section layout_padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-7">
+
+                    <ul class="nav nav-tabs" id="myAccountTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active" id="login-tab" data-toggle="tab" href="#login" role="tab" aria-controls="login" aria-selected="true">Giriş Yap</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="register-tab" data-toggle="tab" href="#register" role="tab" aria-controls="register" aria-selected="false">Kayıt Ol</a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="myAccountTabContent">
+                        
+                        <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                            <div class="form-container">
+                                <div class="js-flash-message" id="login-error-message"></div>
+
+                                <form method="POST" action="#"> <div class="form-group">
+                                        <input type="email" name="email" class="form-control" placeholder="Email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="password" name="password" class="form-control" placeholder="Password" required>
+                                    </div>
+                                    <button class="btn-drool">
+    <a href="index.html#giris-ok" style="display:block; color:white; text-decoration:none;">
+        Giriş Yap
+    </a>
+</button>
+
+
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                            <div class="form-container">
+                                <div class="js-flash-message" id="register-error-message"></div>
+
+                                <form method="POST" action="#"> <div class="form-group">
+                                        <input type="text" name="name" class="form-control" placeholder="Ad Soyad" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="email" name="email" class="form-control" placeholder="Email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="password" name="password" class="form-control" placeholder="Şifre" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="password" name="confirm" class="form-control" placeholder="Şifre Tekrar" required>
+                                    </div>
+                                    <button class="btn-drool">
+    <a href="index.html#kayit-ok" style="display:block; color:white; text-decoration:none;">
+        Kayıt Ol
+    </a>
+</button>
+
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="info-section-placeholder"></div>
+    <div id="footer-placeholder"></div>
+
+    <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap.js"></script>
+    <script>
+        function openNav() {
+            document.getElementById("myNav").classList.toggle("menu_width")
+            document.querySelector(".custom_menu-btn").classList.toggle("menu_btn-style")
+        }
+
+        // Parçaları yükleyecek genel fonksiyon
+        async function loadHTML(url, elementId) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch ${url}: ${response.statusText}`);
+                }
+                const html = await response.text();
+                document.getElementById(elementId).innerHTML = html;
+            } catch (error) {
+                console.error(`Hata: ${url} dosyası yüklenemedi.`, error);
+                document.getElementById(elementId).innerHTML = `<p style="color: red; text-align: center;">Hata: ${url} yüklenemedi.</p>`;
+            }
+        }
+
+        // Sayfa yüklendiğinde tüm parçaları çağır
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHTML('sections/header.html', 'header-placeholder');
+            loadHTML('sections/info_section.html', 'info-section-placeholder');
+            loadHTML('sections/footer.html', 'footer-placeholder');
+        });
+    </script>
+</body>
+
+</html>

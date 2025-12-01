@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Admin Panel | Duyurular</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        .admin-sidebar {
+            background-color: #343a40;
+            color: white;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .admin-sidebar a {
+            color: #ccc;
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            margin-bottom: 5px;
+        }
+        .admin-sidebar a:hover, .admin-sidebar a.active {
+            color: white;
+            background-color: #495057;
+            border-left-color: #f7b447;
+        }
+        .admin-content {
+            padding: 20px;
+        }
+        .file-upload-mockup {
+            border: 1px dashed #ced4da;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: .25rem;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="d-flex" id="wrapper">
+    <div class="admin-sidebar" id="sidebar-wrapper">
+        <div class="sidebar-heading text-center mb-4" style="color:#f7b447;">Drool Admin</div>
+        <div class="list-group list-group-flush">
+            <a href="admin_dashboard.html" class="list-group-item-action">Dashboard</a>
+            <a href="admin.html" class="list-group-item-action">Ürünler</a>
+            <a href="admin_announcements.html" class="list-group-item-action active">Duyurular</a>
+            <a href="admin_contact.html" class="list-group-item-action">İletişim Mesajları</a>
+            <a href="index.html" class="list-group-item-action">Çıkış</a>
+        </div>
+    </div>
+    <div id="page-content-wrapper" class="flex-grow-1">
+        <div class="container-fluid admin-content">
+            <h1>Duyuru ve Kampanya Yönetimi</h1>
+            <hr>
+
+            <button class="btn btn-success mb-3" data-toggle="modal" data-target="#announcementModal">
+                <i class="fas fa-plus"></i> Yeni Duyuru Ekle
+            </button>
+            
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Başlık</th>
+                        <th>Tarih</th>
+                        <th>Dosyalar</th>
+                        <th>Eylemler</th>
+                    </tr>
+                </thead>
+                <tbody id="announcement-list-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+
+<div class="modal fade" id="announcementModal" tabindex="-1" role="dialog" aria-labelledby="announcementModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="announcementModalLabel">Duyuru Ekle/Düzenle</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="announcementForm">
+          <input type="hidden" id="announcement-id">
+          
+          <div class="form-group">
+            <label for="announcement-title">Başlık</label>
+            <input type="text" class="form-control" id="announcement-title" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="announcement-date">Yayın Tarihi</label>
+            <input type="date" class="form-control" id="announcement-date" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="announcement-content">İçerik</label>
+            <textarea class="form-control" id="announcement-content" rows="4" required></textarea>
+          </div>
+
+          <hr>
+          <h6>Ek Dosya Yönetimi</h6>
+          
+          <div class="form-group">
+            <label for="announcement-image">Resim Yolu</label>
+            <input type="text" class="form-control" id="announcement-image" placeholder="Örn: images/kampanya.jpg">
+          </div>
+          
+          <div class="form-group">
+            <label>Ek Belgeler (PDF/Word Yolunu Girin)</label>
+            <input type="text" class="form-control mb-2" id="file-path-1" placeholder="Belge Adı|Dosya Yolu (Örn: Kosullar|docs/kosullar.pdf)">
+            <input type="text" class="form-control mb-2" id="file-path-2" placeholder="Belge Adı|Dosya Yolu (İsteğe bağlı)">
+            <small class="form-text text-muted">Dosya tipini son ekten (pdf, docx) otomatik tanır.</small>
+          </div>
+
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+        <button type="button" class="btn btn-primary" onclick="saveAnnouncement()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+<script type="text/javascript" src="js/bootstrap.js"></script>
+<script>
+   
+    $("#menu-toggle").click(function(e) {
+        e.preventDefault();
+        $("#wrapper").toggleClass("toggled");
+    });
+    
+
+    let announcements = JSON.parse(localStorage.getItem('adminAnnouncements')) || [
+        { id: 5, title: "DEV KAMPANYA: %50 İndirim Fırsatı", date: "2025-10-15", content: "Yılın en büyük pet maması kampanyası başladı!...", image: "images/promo-banner.jpg", files: [{ name: "Detaylı Kampanya Koşulları", path: "docs/kosullar.pdf", type: "pdf" }] },
+        { id: 4, title: "Yeni Ürün: Omega-3 Destekli Mamalar", date: "2025-10-10", content: "Dostunuzun tüy ve deri sağlığı için geliştirdiğimiz yeni Omega-3 zengini mamalarımız raflarda!", image: "images/new-product.jpg", files: [] },
+        { id: 3, title: "Bölgesel Kargo Ücreti Güncellemesi", date: "2025-10-01", content: "Kargo ücretlerinde değişiklikler yapılmıştır...", image: null, files: [{ name: "Kargo Fiyat Listesi", path: "docs/fiyat-listesi.docx", type: "word" }] },
+    ];
+    
+
+    const formatDate = (dateString) => {
+        const options = { day: '2-digit', month: 'short', year: 'numeric' };
+        return new Date(dateString).toLocaleDateString('tr-TR', options).replace(/\./g, ' ');
+    };
+
+    function renderAnnouncements() {
+        const tbody = document.getElementById('announcement-list-body');
+        tbody.innerHTML = '';
+        
+
+        const sortedAnnouncements = [...announcements].sort((a, b) => b.id - a.id);
+
+        sortedAnnouncements.forEach((ann, index) => {
+            const fileCount = ann.files ? ann.files.length : 0;
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${sortedAnnouncements.length - index}</td>
+                <td>${ann.title}</td>
+                <td>${formatDate(ann.date)}</td>
+                <td><span class="badge badge-secondary">${fileCount} Belge</span></td>
+                <td>
+                    <button class="btn btn-sm btn-info" onclick="editAnnouncement(${ann.id})">Düzenle</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteAnnouncement(${ann.id})">Sil</button>
+                </td>
+            `;
+        });
+        localStorage.setItem('adminAnnouncements', JSON.stringify(announcements));
+    }
+
+
+    function parseFiles() {
+        const files = [];
+        for (let i = 1; i <= 2; i++) {
+            const input = document.getElementById(`file-path-${i}`).value.trim();
+            if (input) {
+                const parts = input.split('|');
+                if (parts.length === 2) {
+                    const name = parts[0].trim();
+                    const path = parts[1].trim();
+                    const type = path.split('.').pop().toLowerCase();
+                    files.push({ name, path, type });
+                }
+            }
+        }
+        return files;
+    }
+
+    function saveAnnouncement() {
+        const id = document.getElementById('announcement-id').value;
+        const title = document.getElementById('announcement-title').value;
+        const date = document.getElementById('announcement-date').value;
+        const content = document.getElementById('announcement-content').value;
+        const image = document.getElementById('announcement-image').value;
+        const files = parseFiles();
+
+        if (!title || !date || !content) {
+            alert("Lütfen başlık, tarih ve içerik alanlarını doldurunuz.");
+            return;
+        }
+
+        const newAnnouncement = { title, date, content, image, files };
+
+        if (id) {
+            const index = announcements.findIndex(a => a.id == id);
+            if (index !== -1) {
+                announcements[index] = { ...newAnnouncement, id: parseInt(id) };
+            }
+        } else {
+            const newId = announcements.length ? Math.max(...announcements.map(a => a.id)) + 1 : 1;
+            announcements.push({ ...newAnnouncement, id: newId });
+        }
+        
+        renderAnnouncements();
+        $('#announcementModal').modal('hide'); 
+        document.getElementById('announcementForm').reset();
+    }
+
+    function editAnnouncement(id) {
+        const ann = announcements.find(a => a.id === id);
+        if (ann) {
+            document.getElementById('announcementModalLabel').innerText = 'Duyuru Düzenle';
+            document.getElementById('announcement-id').value = ann.id;
+            document.getElementById('announcement-title').value = ann.title;
+            document.getElementById('announcement-date').value = ann.date;
+            document.getElementById('announcement-content').value = ann.content;
+            document.getElementById('announcement-image').value = ann.image || '';
+
+            // Dosya alanlarını doldurma
+            document.getElementById('file-path-1').value = ann.files[0] ? `${ann.files[0].name}|${ann.files[0].path}` : '';
+            document.getElementById('file-path-2').value = ann.files[1] ? `${ann.files[1].name}|${ann.files[1].path}` : '';
+
+            $('#announcementModal').modal('show');
+        }
+    }
+    
+    function deleteAnnouncement(id) {
+        if (confirm('Bu duyuruyu silmek istediğinizden emin misiniz?')) {
+            announcements = announcements.filter(a => a.id !== id);
+            renderAnnouncements();
+        }
+    }
+
+    $('#announcementModal').on('show.bs.modal', function (event) {
+        const button = $(event.relatedTarget);
+        if(button.hasClass('btn-success')) {
+            document.getElementById('announcementModalLabel').innerText = 'Yeni Duyuru Ekle';
+            document.getElementById('announcementForm').reset();
+            document.getElementById('announcement-id').value = '';
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', renderAnnouncements);
+
+</script>
+</body>
+</html>

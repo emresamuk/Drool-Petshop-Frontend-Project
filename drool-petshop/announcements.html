@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="keywords" content="" />
+    <meta name="description" content="Drool - Announcements" />
+    <meta name="author" content="" />
+
+    <title>Drool | Duyurular ve Kampanyalar</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans|Poppins:400,700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        .inner_page_hero_section {
+            text-align: center;
+        }
+        .inner_page_hero_section h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #000000;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+ 
+        .heading_container {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+    
+        .announcements_section {
+            padding: 60px 0;
+            background-color: #fff;
+        }
+
+        .announcement_item {
+            background-color: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            cursor: pointer; 
+            transition: box-shadow 0.2s;
+        }
+        .announcement_item:hover {
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .announcement_date {
+            font-size: 0.9rem;
+            color: #f7b447;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .announcement_title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .announcement_content p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        
+   
+        #modal-file-links a {
+            display: block;
+            margin-bottom: 5px;
+            color: #f7b447;
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body class="sub_page">
+    <div class="hero_area">
+        
+        <div id="header-placeholder"></div>
+        
+        <section class="inner_page_hero_section">
+            <div class="container">
+                <div class="heading_container">
+                    <h2 id="announcement-hero-title">
+                        DUYURULAR & KAMPANYALAR
+                    </h2>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="announcements_section">
+        <div class="container">     
+            <div class="row justify-content-center" id="announcement-list">
+    </section>
+    
+
+    <div id="info-section-placeholder"></div>
+
+    <div id="footer-placeholder"></div>
+    
+
+    <div class="modal fade" id="announcementModal" tabindex="-1" role="dialog" aria-labelledby="announcementModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="announcementModalLabel"></h5>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted" id="modal-date"></p>
+                    <div id="modal-image-container" class="text-center mb-3"></div>
+                    <p id="modal-content"></p>
+                    <hr>
+                    <h6>Ek Belgeler:</h6>
+                    <div id="modal-file-links">
+                        <p class="text-muted" id="no-file-text">Ek belge bulunmamaktadır.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+<script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+<script type="text/javascript" src="js/bootstrap.js"></script>
+<script>
+    function openNav() {
+        document.getElementById("myNav").classList.toggle("menu_width")
+        document.querySelector(".custom_menu-btn").classList.toggle("menu_btn-style")
+    }
+
+    async function loadHTML(url, elementId) {
+        try {
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`Failed to fetch ${url}: ${response.statusText}`);
+            }
+            const html = await response.text();
+            document.getElementById(elementId).innerHTML = html;
+        } catch (error) {
+            console.error(`Hata: ${url} dosyası yüklenemedi.`, error);
+            document.getElementById(elementId).innerHTML = `<p style="color: red; padding: 20px; text-align: center;">Hata: ${url} yüklenirken sorun oluştu. (Yerel sunucu kullandığınızdan emin olun.)</p>`;
+        }
+    }
+
+    const mockAnnouncements = [
+        { id: 5, title: "DEV KAMPANYA: %50 İndirim Fırsatı", date: "15 Ekim 2025", content: "Yılın en büyük pet maması kampanyası başladı! Tüm büyük paketlerde anında %50 indirim. Stoklar tükenmeden acele edin.", image: "images/promo-banner.jpg", files: [{ name: "Detaylı Kampanya Koşulları", path: "docs/kampanya-kosullari.pdf", type: "pdf" }] },
+        { id: 4, title: "Yeni Ürün: Omega-3 Destekli Mamalar", date: "10 Ekim 2025", content: "Dostunuzun tüy ve deri sağlığı için geliştirdiğimiz yeni Omega-3 zengini mamalarımız raflarda! Daha parlak tüyler için hemen deneyin.", image: "images/new-product.jpg", files: [] },
+        { id: 3, title: "Bölgesel Kargo Ücreti Güncellemesi", date: "01 Ekim 2025", content: "Bölgelere göre kargo ücretlerinde küçük değişiklikler yapılmıştır. Detaylı bilgi için aşağıdaki belgeyi inceleyebilirsiniz.", image: null, files: [{ name: "Kargo Fiyat Listesi", path: "docs/fiyat-listesi.docx", type: "word" }] },
+        { id: 2, title: "Bakım Blogu Yayında!", date: "25 Eylül 2025", content: "Uzman veteriner hekimimizden bakım ve beslenme tüyoları içeren blog serimizin ilk yazısı yayında! Mutlaka göz atın.", image: null, files: [] },
+        { id: 1, title: "2025 Sezonluk Kapanış Fırsatları", date: "15 Eylül 2025", content: "Eski sezon ürünlerinde %30'a varan indirimler. Stoklar sınırlıdır.", image: "images/seasonal-sale.jpg", files: [] }
+    ];
+
+    // Duyuruları Listeleme
+    function renderAnnouncements() {
+        const listElement = document.getElementById('announcement-list');
+        listElement.innerHTML = '';
+        
+        const sortedAnnouncements = [...mockAnnouncements].sort((a, b) => b.id - a.id); 
+
+        sortedAnnouncements.forEach(item => {
+            const col = document.createElement('div');
+            col.className = 'col-md-6 col-lg-4';
+            
+            col.innerHTML = `
+                <div class="announcement_item" data-id="${item.id}" data-toggle="modal" data-target="#announcementModal">
+                    <span class="announcement_date">${item.date}</span>
+                    <h3 class="announcement_title">${item.title}</h3>
+                    <div class="announcement_content">
+                        <p>${item.content.substring(0, 100)}...</p>
+                    </div>
+                </div>
+            `;
+            listElement.appendChild(col);
+        });
+    }
+    
+    $(document).ready(function() {
+        loadHTML('sections/header.html', 'header-placeholder');
+        loadHTML('sections/info_section.html', 'info-section-placeholder');
+        loadHTML('sections/footer.html', 'footer-placeholder');
+        
+
+        renderAnnouncements();
+        
+
+        $('#announcementModal').on('show.bs.modal', function (event) {
+            // Tıklanan öğeyi bulma
+            const button = $(event.relatedTarget).closest('.announcement_item');
+            const itemId = button.data('id');
+            const item = mockAnnouncements.find(ann => ann.id === itemId);
+
+            if (item) {
+ 
+                document.getElementById('announcementModalLabel').innerText = item.title;
+                document.getElementById('modal-date').innerText = `Yayın Tarihi: ${item.date}`;
+                document.getElementById('modal-content').innerText = item.content;
+
+                // Görsel Yükleme
+                const imgContainer = document.getElementById('modal-image-container');
+                imgContainer.innerHTML = '';
+                if (item.image) {
+                    imgContainer.innerHTML = `<img src="${item.image}" alt="${item.title}" class="img-fluid" style="max-height: 250px; border-radius: 5px;">`;
+                }
+
+                // Dosya Linkleri Yükleme
+                const fileLinks = document.getElementById('modal-file-links');
+                const noFileText = document.getElementById('no-file-text');
+                fileLinks.innerHTML = '';
+
+                if (item.files && item.files.length > 0) {
+                    item.files.forEach(file => {
+                        const icon = file.type === 'pdf' ? 'fas fa-file-pdf' : (file.type === 'word' ? 'fas fa-file-word' : 'fas fa-file');
+                        fileLinks.innerHTML += `<a href="${file.path}" target="_blank"><i class="${icon} mr-2"></i>${file.name}</a>`;
+                    });
+
+                    if(document.getElementById('no-file-text')) {
+                        document.getElementById('no-file-text').style.display = 'none';
+                    }
+                } else {
+                    if(document.getElementById('no-file-text')) {
+                         document.getElementById('no-file-text').style.display = 'block';
+                    }
+                }
+            }
+        });
+
+
+const params = new URLSearchParams(window.location.search);
+const announcementId = params.get("id");
+if (announcementId) {
+    const item = mockAnnouncements.find(a => a.id == announcementId);
+    if (item) {
+        $('#announcementModal').modal('show');
+        $('#announcementModal').on('shown.bs.modal', function() {
+            document.getElementById('announcementModalLabel').innerText = item.title;
+            document.getElementById('modal-date').innerText = `Yayın Tarihi: ${item.date}`;
+            document.getElementById('modal-content').innerText = item.content;
+        });
+    }
+}
+
+    });
+</script>
+</body>
+
+</html>

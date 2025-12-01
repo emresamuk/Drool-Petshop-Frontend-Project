@@ -1,0 +1,229 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+
+  .announcement_section {
+    font-family: 'Poppins', sans-serif;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    background-color: #0a2050;
+  }
+
+  .announcement_section .heading_container {
+    margin-bottom: 45px;
+    text-align: center; 
+  }
+
+  .announcement_section .heading_container h2 {
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .announcement_section .heading_container p {
+    color: #ffffff;
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+
+ 
+  .announcement_section .box {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    padding: 30px 40px;
+    margin-top: 50px; 
+    margin-left: 15px;
+    margin-right: 15px;
+    position: relative;
+    border: 1px solid #0a2050;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .announcement_section .box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+  
+ 
+  .announcement_section .icon-box {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #e7d619;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(231, 214, 25, 0.4);
+    border: 5px solid #0a2050;
+  }
+
+  .announcement_section .icon-box i {
+    color: #0a2050;
+    font-size: 40px;
+  }
+
+  .announcement_section .detail-box {
+    margin-top: 50px; 
+  }
+
+  .announcement_section .detail-box h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+  }
+  
+  .announcement_section .detail-box p {
+    color: #6c757d;
+    line-height: 1.6;
+    font-size: 1rem;
+    opacity: 1;
+  }
+  
+
+  .announcement_section .announcement-date {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #999;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+  }
+
+
+  .announcement_section .carousel_btn-box {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .announcement_section .carousel-control-prev,
+  .announcement_section .carousel-control-next {
+    position: static;
+    width: 50px;
+    height: 50px;
+    background-color: #e7d619;
+    opacity: 1;
+    border-radius: 50%;
+    margin: 0 10px;
+    font-size: 24px;
+    color: #0a2050;
+    transition: background-color 0.3s ease;
+  }
+
+  .announcement_section .carousel-control-prev:hover,
+  .announcement_section .carousel-control-next:hover {
+    background-color: #d8c817;
+  }
+  
+  .announcement_section .carousel-control-prev::before { content: '‹'; }
+  .announcement_section .carousel-control-next::before { content: '›'; }
+  .announcement_section .carousel-control-prev .sr-only,
+  .announcement_section .carousel-control-next .sr-only { display: none; }
+
+
+  .announcement_section .btn-box {
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  .announcement_section .btn-box a {
+    display: inline-block;
+    background-color: #e7d619;
+    color: #0a2050;
+    padding: 12px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .announcement_section .btn-box a:hover {
+    background-color: #d8c817;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(231, 214, 25, 0.3);
+  }
+
+</style>
+
+<section class="announcement_section layout_padding">
+  <div class="container">
+    <div class="heading_container">
+      <img src="images/heading-img.png" alt="Başlık ayracı">
+      <h2>Duyurular</h2>
+      <p>
+        En güncel haberleri ve kampanyalarımızı kaçırmayın!
+      </p>
+    </div>
+
+    <div id="announcementCarousel" class="carousel slide" data-ride="carousel">
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <div class="box">
+            <div class="icon-box">
+              <i class="fas fa-tags"></i> </div>
+            <div class="detail-box">
+              <h4>DEV KAMPANYA: %50 İndirim Fırsatı</h4>
+              <p>
+                Yılın en büyük pet maması kampanyası başladı! Tüm büyük paketlerde anında %50 indirim. Stoklar tükenmeden acele edin.
+              </p>
+              <p class="announcement-date">15 Ekim 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="box">
+            <div class="icon-box">
+              <i class="fas fa-box-open"></i> </div>
+            <div class="detail-box">
+              <h4>Yeni Ürün: Omega-3 Destekli Mamalar</h4>
+              <p>
+                Dostunuzun tüy ve deri sağlığı için geliştirdiğimiz yeni Omega-3 zengini mamalarımız raflarda! Daha parlak tüyler için hemen deneyin.
+              </p>
+              <p class="announcement-date">10 Ekim 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="box">
+            <div class="icon-box">
+              <i class="fas fa-shipping-fast"></i> </div>
+            <div class="detail-box">
+              <h4>Bölgesel Kargo Ücreti Güncellemesi</h4>
+              <p>
+                Bölgelere göre kargo ücretlerinde küçük değişiklikler yapılmıştır. Detaylı bilgi için aşağıdaki belgeyi inceleyebilirsiniz.
+              </p>
+              <p class="announcement-date">01 Ekim 2025</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="carousel_btn-box">
+        <a class="carousel-control-prev" href="#announcementCarousel" role="button" data-slide="prev">
+          <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#announcementCarousel" role="button" data-slide="next">
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+    </div>
+    
+    <div class="btn-box">
+      <a href="announcements.html">
+        Tümünü Gör
+      </a>
+    </div>
+
+  </div>
+</section>

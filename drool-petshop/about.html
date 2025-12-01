@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="keywords" content="" />
+    <meta name="description" content="Drool - About Us" />
+    <meta name="author" content="" />
+
+    <title>Drool | Hakkımızda</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans|Poppins:400,700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+   <style>
+        .hero_area {
+            position: relative;
+            background-color: #f8f9fa;
+        }
+        
+        .custom_menu-btn button span {
+            background-color: white;
+        }
+
+        .mission_section {
+            padding: 60px 0;
+            background-color: #fff;
+        }
+        .mission_box {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-height: 280px;
+        }
+        .mission_box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+        .mission_box i {
+            font-size: 2.5rem;
+            color: #f7b447;
+            margin-bottom: 15px;
+        }
+        .mission_box h5 {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stats_section {
+            background-color: #343a40;
+            color: white;
+            padding: 80px 0;
+        }
+        .stats_item {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .stats_item .icon-box i {
+            font-size: 3rem;
+            color: #f7b447;
+            margin-bottom: 15px;
+        }
+        .stats_item .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        .stats_item .label {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            color: #ccc;
+        }
+
+    
+    .about_hero_section .container {
+        width: 100%;
+        text-align: center; 
+    }
+    
+    .about_hero_section .heading_container {
+        display: block; 
+        margin: 0 auto; 
+    }
+    
+    .about_hero_section h2 {
+        font-size: 3rem;
+        font-weight: bold;
+        margin: 0; 
+    }
+    .chart_section { background-color: #fff; padding: 60px 0; }
+    .chart_section h2 { font-weight: 700; color: #333; margin-bottom: 1rem; }
+
+    </style>
+</head>
+
+<body class="sub_page">
+    <div class="hero_area ">
+        <div id="header-placeholder"></div>
+        
+        <section class="about_hero_section">
+            <div class="container">
+                <div class="heading_container">
+                    <h2 id="about-hero-title">Hakkımızda</h2> 
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="mission-placeholder"></div>
+    <div id="stats-placeholder"></div>
+    
+    <div class="chart_section" style="padding: 60px 0; background-color: #fff;">
+      <div class="container text-center">
+        <h2 style="margin-bottom: 30px;">Yıllık Satış Grafiği</h2>
+        <div style="position:relative; height:400px;">
+          <canvas id="myChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <section class="about_section layout_padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 detail-box">
+                    <div class="heading_container">
+                        <img src="images/heading-img.png" alt="">
+                        <h2 id="about-content-title">Bizi Daha Yakından Tanıyın</h2>
+                    </div>
+                    <p id="about-main-content">
+                        Hakkımızda daha fazla bilgi edinmek için lütfen bizimle iletişime geçin ❤️
+                    </p>
+                    <div class="btn-box">
+                        <a href="contact.html">
+                            <span>İletişime Geç</span>
+                            <img src="images/link-arrow.png" alt="">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 img-box d-flex align-items-center justify-content-center">
+                    <img src="images/bizi_tani.png" alt="About us image" style="max-width: 90%; height: auto; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div id="info-section-placeholder"></div>
+    <div id="footer-placeholder"></div>
+    
+    <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap.js"></script>
+    <script>
+        function openNav() {
+            document.getElementById("myNav").classList.toggle("menu_width")
+            document.querySelector(".custom_menu-btn").classList.toggle("menu_btn-style")
+        }
+
+        // Parçaları yükleyecek genel fonksiyon
+        async function loadHTML(url, elementId) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch ${url}: ${response.statusText}`);
+                }
+                const html = await response.text();
+                document.getElementById(elementId).innerHTML = html;
+            } catch (error) {
+                console.error(`Hata: ${url} dosyası yüklenemedi.`, error);
+                document.getElementById(elementId).innerHTML = `<p style="color: red; padding: 20px; text-align: center;">Hata: ${url} yüklenirken sorun oluştu. (Yerel sunucu kullandığınızdan emin olun.)</p>`;
+            }
+        }
+
+
+        // Sayfa yüklendiğinde tüm parçaları çağır
+        document.addEventListener('DOMContentLoaded', () => {
+    loadHTML('sections/header.html', 'header-placeholder');
+    loadHTML('sections/info_section.html', 'info-section-placeholder');
+    loadHTML('sections/footer.html', 'footer-placeholder');
+    loadHTML('sections/mission_section.html', 'mission-placeholder');
+    loadHTML('sections/stats_section.html', 'stats-placeholder');
+
+    //grafik kısmı
+    if (document.getElementById('myChart') && typeof Chart !== 'undefined') {
+      const ctx = document.getElementById('myChart').getContext('2d');
+      const myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran'],
+          datasets: [{
+            label: 'Aylık Satış (Adet)',
+            data: [120,110,70,90,120,150],
+            backgroundColor: 'rgba(247,180,71,0.6)',
+            borderColor: 'rgba(247,180,71,1)',
+            borderWidth: 1
+          }]
+        },
+        options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+        y: {
+            beginAtZero: true,
+            ticks: {
+                stepSize: 5, 
+                font: { size: 14 },
+                color: '#333'
+            },
+            suggestedMax: 200 
+        }
+    }
+}
+
+      });
+    }
+});
+    </script>
+</body>
+
+</html>

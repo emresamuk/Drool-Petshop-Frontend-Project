@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="keywords" content="" />
+    <meta name="description" content="Drool - Shopping Cart" />
+    <meta name="author" content="" />
+
+    <title>Drool | Sepetim</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans|Poppins:400,700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+
+<body class=" sub_page">
+    <div class="hero_area">
+        
+        <div id="header-placeholder"></div>
+        
+        </div>
+
+    <section class="cart_hero_section">
+      <div class="container">
+        <div class="heading_container text-center mb-5">
+          <img src="images/heading-img.png" alt="Heading separator image">
+          <h2>
+            Sepetiniz
+          </h2>
+        </div>
+
+        <div class="cart_content_box">
+          <div class="row">
+
+            <div class="col-md-8">
+              <div class="cart_items">
+                <div class="cart_item row align-items-center">
+                  <div class="col-3 col-sm-2">
+                    <img src="images/f1.png" alt="Product Image" class="img-fluid">
+                  </div>
+                  <div class="col-4 col-sm-5">
+                    <h5>Lüx köpek maması</h5>
+                    <p class="text-primary">SKT: 08.10.2026</p>
+                    <p>Fiyat: <span class="text-white">$</span>100</p>
+                  </div>
+                  <div class="col-3 col-sm-3 d-flex align-items-center">
+                    <input type="number" value="1" min="1" class="form-control text-center quantity-input" style="max-width: 70px;">
+                  </div>
+                  <div class="col-2 col-sm-2 text-right">
+                    <a href="#" class="remove-btn text-danger" title="Remove Item"><i class="fas fa-trash-alt"></i></a>
+                  </div>
+                </div>
+
+                <div class="cart_item row align-items-center">
+                  <div class="col-3 col-sm-2">
+                    <img src="images/f2.png" alt="Product Image" class="img-fluid">
+                  </div>
+                  <div class="col-4 col-sm-5">
+                    <h5>Basit Köpek Maması</h5>
+                    <p class="text-primary">SKT: 08.10.2026</p>
+                    <p>Fiyat: <span class="text-white">$</span>50</p>
+                  </div>
+                  <div class="col-3 col-sm-3 d-flex align-items-center">
+                    <input type="number" value="2" min="1" class="form-control text-center quantity-input" style="max-width: 70px;">
+                  </div>
+                  <div class="col-2 col-sm-2 text-right">
+                    <a href="#" class="remove-btn text-danger" title="Remove Item"><i class="fas fa-trash-alt"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="cart_summary p-4 shadow">
+                <h4 class="mb-4 text-center">Sipariş özeti</h4>
+
+                <div class="mb-4">
+                  <label for="couponCode" class="form-label">Kupon Kodu</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control" id="couponCode" placeholder="Kod giriniz">
+                    <button class="btn btn-outline-secondary" type="button" style="border-color: #e7d619; color: #e7d619;">Uygula</button>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Ara Toplam:</span>
+                  <span>$200</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>İndirim:</span>
+                  <span class="text-success">-$0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-4 border-bottom pb-3">
+                  <span>Kargo:</span>
+                  <span>$10</span>
+                </div>
+                <div class="d-flex justify-content-between h5 text-primary mb-4">
+                  <strong>Toplam:</strong>
+                  <strong>$210</strong>
+                </div>
+
+                <div class="btn-box">
+                  <a href="#" class="btn-1 w-100 text-center">
+                    <span>Öde</span>
+                    <img src="images/link-arrow.png" alt="Arrow icon">
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    </div>
+
+
+   <div id="info-section-placeholder"></div>
+
+    <div id="footer-placeholder"></div>
+    
+    <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap.js"></script>
+    <script>
+        function openNav() {
+            document.getElementById("myNav").classList.toggle("menu_width")
+            document.querySelector(".custom_menu-btn").classList.toggle("menu_btn-style")
+        }
+
+        // Parçaları yükleyecek genel fonksiyon
+        async function loadHTML(url, elementId) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch ${url}: ${response.statusText}`);
+                }
+                const html = await response.text();
+                document.getElementById(elementId).innerHTML = html;
+            } catch (error) {
+                console.error(`Hata: ${url} dosyası yüklenemedi.`, error);
+                document.getElementById(elementId).innerHTML = `<p style="color: red; padding: 20px; text-align: center;">Hata: ${url} yüklenirken sorun oluştu. (Yerel sunucu kullandığınızdan emin olun.)</p>`;
+            }
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHTML('sections/header.html', 'header-placeholder');
+            loadHTML('sections/info_section.html', 'info-section-placeholder');
+            loadHTML('sections/footer.html', 'footer-placeholder');
+            
+        });
+    </script>
+</body>
+
+</html>

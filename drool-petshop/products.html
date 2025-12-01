@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="keywords" content="" />
+    <meta name="description" content="Drool - Products" />
+    <meta name="author" content="" />
+
+    <title>Drool | Ürünlerimiz</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans|Poppins:400,700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+    .product_box {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .product_box .img-box {
+        margin-bottom: 15px;
+    }
+
+    .product_box .img-box img {
+        max-width: 100%;
+        height: auto;
+        max-height: 200px;
+        object-fit: contain;
+    }
+
+    .product_box .detail-box h5 {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+        color: #333;
+    }
+    .product_box .detail-box p {
+        color: #f7b447;
+        font-size: 1.3rem;
+        font-weight: bold;
+    }
+
+    .product_box .options {
+        margin-top: 15px;
+    }
+
+    .product_box .options a {
+        background-color: #000;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 5px;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        transition: background-color 0.3s;
+    }
+
+    .product_box .options a:hover {
+        background-color: #f7b447;
+    }
+</style>
+</head>
+
+<body class="sub_page">
+    <div class="hero_area">
+        
+        <div id="header-placeholder"></div>
+    </div>
+
+    <div id="product-section-placeholder"></div>
+
+    <div id="info-section-placeholder"></div>
+
+    <div id="footer-placeholder"></div>
+    
+    
+    <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap.js"></script>
+    <script>
+        function openNav() {
+            document.getElementById("myNav").classList.toggle("menu_width")
+            document.querySelector(".custom_menu-btn").classList.toggle("menu_btn-style")
+        }
+
+        async function loadHTML(url, elementId) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch ${url}: ${response.statusText}`);
+                }
+                const html = await response.text();
+                document.getElementById(elementId).innerHTML = html;
+            } catch (error) {
+                console.error(`Hata: ${url} dosyası yüklenemedi.`, error);
+                document.getElementById(elementId).innerHTML = `<p style="color: red; padding: 20px; text-align: center;">Hata: ${url} yüklenirken sorun oluştu. (Yerel sunucu kullandığınızdan emin olun.)</p>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHTML('sections/header.html', 'header-placeholder');
+            loadHTML('sections/info_section.html', 'info-section-placeholder');
+            loadHTML('sections/footer.html', 'footer-placeholder');
+            loadHTML('sections/product_section.html', 'product-section-placeholder');
+        });
+    </script>
+</body>
+
+</html>
