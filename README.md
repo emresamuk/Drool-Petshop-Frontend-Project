@@ -90,4 +90,4 @@ He creates an account, checks comments, reviews the mission–vision section, se
 https://drool-petshop.netlify.app/
 
 
-!! Dont forget this is just a frontend project, so you cant really ad something on the chart or you cant actually log in. They are just visual things.
+Important: Since this is a frontend-only project, functionalities such as login, admin operations, or dynamic chart updates are purely visual and not backed by a real server.
