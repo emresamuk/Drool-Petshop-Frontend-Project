@@ -1,11 +1,11 @@
-#📌 About the Project
+📌 About the Project
 
 Drool Pet Shop is a modern web-based platform that allows pet owners to easily access pet food, accessories, toys, care products, and various shop services.
 The entire platform is built using HTML, CSS, and JavaScript, with the goal of providing a clean, user-friendly interface and smooth navigation.
 
 The project is deployed on Netlify, offering global CDN, automatic SSL, and fast loading speeds to ensure a high-performance user experience.
 
-#🛠️ Technologies Used
+🛠️ Technologies Used
 🔹 HTML5
 
 Semantic structure using tags like <header>, <nav>, <section>
@@ -38,7 +38,7 @@ Automatic SSL / HTTPS
 
 Optional GitHub Continuous Deployment
 
-#✨ Application Features
+✨ Application Features
 Feature	Description
 🔐 User Authentication	Users can sign up or log in using email.
 🛒 Shopping System	Add items to the cart, view the cart, and proceed to checkout.
